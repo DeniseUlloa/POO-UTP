@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Hoja de Trabajo – POO en Java | UTP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ── RESET & VARIABLES ─────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red:     #C8001E;
+    --red-dk:  #9A0015;
+    --red-lt:  #FFE8EC;
+    --black:   #111111;
+    --grey:    #444444;
+    --grey-lt: #F4F4F6;
+    --white:   #FFFFFF;
+    --blue:    #0066CC;
+    --blue-lt: #E8F2FF;
+    --green:   #12864A;
+    --green-lt:#E8F7EE;
+    --orange:  #E06200;
+    --orange-lt:#FFF3E0;
+    --border:  #DDDDDD;
+    --radius:  12px;
+    --shadow:  0 2px 12px rgba(0,0,0,0.10);
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #F0F2F5;
+    color: var(--black);
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  /* ── HEADER ─────────────────────────────────────────────── */
+  .header {
+    background: var(--red);
+    color: var(--white);
+    padding: 20px 16px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(200,0,30,0.35);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .logo-badge {
+    background: var(--white);
+    color: var(--red);
+    font-weight: 900;
+    font-size: 15px;
+    padding: 5px 11px;
+    border-radius: 7px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+  }
+  .header h1 {
+    font-size: clamp(13px, 3.5vw, 17px);
+    font-weight: 800;
+    line-height: 1.25;
+    flex: 1;
+    text-align: center;
+  }
+
+  /* Timer */
+  .timer-wrap {
+    background: rgba(255,255,255,0.18);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 10px;
+    padding: 4px 10px;
+    text-align: center;
+    flex-shrink: 0;
+    min-width: 74px;
+  }
+  .timer-label { font-size: 9px; font-weight: 700; letter-spacing: 1px; opacity: .85; }
+  #timer-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+  #timer-display.warning { color: #FFD700; }
+  #timer-display.danger  { color: #FF8A8A; animation: pulse .7s infinite; }
+
+  /* Progress bar */
+  .progress-bar-wrap {
+    margin-top: 10px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 20px;
+    height: 6px;
+    overflow: hidden;
+  }
+  #progress-bar {
+    height: 100%;
+    background: var(--white);
+    border-radius: 20px;
+    width: 0%;
+    transition: width .4s;
+  }
+  .progress-text {
+    text-align: center;
+    font-size: 10px;
+    margin-top: 4px;
+    opacity: .85;
+    font-weight: 600;
+  }
+
+  /* ── MAIN CONTAINER ─────────────────────────────────────── */
+  .container { max-width: 680px; margin: 0 auto; padding: 14px 12px; }
+
+  /* ── INFO BANNER ─────────────────────────────────────────── */
+  .info-banner {
+    background: var(--blue-lt);
+    border-left: 4px solid var(--blue);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--blue);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  /* ── CARD ──────────────────────────────────────────────── */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .card-header {
+    background: var(--red);
+    color: var(--white);
+    padding: 12px 16px;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-header .badge {
+    background: rgba(255,255,255,0.22);
+    border-radius: 20px;
+    font-size: 11px;
+    padding: 2px 9px;
+    font-weight: 700;
+  }
+  .card-body { padding: 16px; }
+  .card-instructions {
+    background: var(--grey-lt);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--grey);
+    margin-bottom: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* ── STUDENT DATA ──────────────────────────────────────── */
+  #student-section .card-header { background: var(--black); }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .field-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--grey);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .field-label .req { color: var(--red); }
+  .field-input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    color: var(--black);
+    background: var(--white);
+    transition: border-color .2s;
+    -webkit-appearance: none;
+  }
+  .field-input:focus {
+    outline: none;
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(200,0,30,.12);
+  }
+  .field-input.error { border-color: var(--red); background: var(--red-lt); }
+
+  .fecha-display {
+    background: var(--grey-lt);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--grey);
+  }
+
+  /* Start button */
+  .btn-start {
+    width: 100%;
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 900;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    letter-spacing: .5px;
+    box-shadow: 0 4px 14px rgba(200,0,30,.35);
+    transition: transform .1s, box-shadow .1s;
+    margin-top: 4px;
+  }
+  .btn-start:active { transform: scale(.97); box-shadow: 0 2px 6px rgba(200,0,30,.3); }
+
+  /* ── QUESTION ──────────────────────────────────────────── */
+  .question-block {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .question-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .q-num {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--red);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .q-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .q-code {
+    font-family: 'JetBrains Mono', monospace;
+    background: #1E2030;
+    color: #A8D8F0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+    margin-bottom: 10px;
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.5;
+  }
+
+  /* Multiple choice options */
+  .options-list { display: flex; flex-direction: column; gap: 7px; }
+  .option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--grey-lt);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    padding: 11px 14px;
+    cursor: pointer;
+    transition: all .15s;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .option-label:active { transform: scale(.98); }
+  .option-label input[type="radio"] { display: none; }
+  .option-label.selected {
+    background: var(--red-lt);
+    border-color: var(--red);
+    color: var(--red-dk);
+  }
+  .option-key {
+    background: var(--border);
+    color: var(--grey);
+    font-size: 12px;
+    font-weight: 900;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all .15s;
+  }
+  .option-label.selected .option-key {
+    background: var(--red);
+    color: var(--white);
+  }
+
+  /* True / False */
+  .tf-options { display: flex; gap: 8px; }
+  .tf-label {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    transition: all .15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tf-label input { display: none; }
+  .tf-label.tf-true.selected  { background: var(--green-lt); border-color: var(--green); color: var(--green); }
+  .tf-label.tf-false.selected { background: var(--red-lt); border-color: var(--red); color: var(--red); }
+  .tf-label:not(.selected) { background: var(--grey-lt); color: var(--grey); }
+
+  /* Relate dropdown */
+  .relate-select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    color: var(--black);
+    background: var(--white);
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    transition: border-color .2s;
+  }
+  .relate-select:focus {
+    outline: none;
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(200,0,30,.1);
+  }
+  .relate-select.answered { border-color: var(--green); background-color: var(--green-lt); }
+
+  /* Concept chip */
+  .concept-chip {
+    display: inline-block;
+    background: var(--black);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    letter-spacing: .5px;
+  }
+
+  /* ── SUBMIT ─────────────────────────────────────────────── */
+  .submit-section {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 16px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .submit-note {
+    font-size: 13px;
+    color: var(--grey);
+    font-weight: 600;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  .btn-submit {
+    width: 100%;
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    padding: 18px;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 900;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(200,0,30,.35);
+    transition: transform .12s, box-shadow .12s;
+    letter-spacing: .5px;
+  }
+  .btn-submit:active { transform: scale(.97); }
+  .btn-submit:disabled {
+    background: #BBBBBB;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  /* ── ALERTS / MESSAGES ──────────────────────────────────── */
+  .alert {
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: none;
+    line-height: 1.5;
+  }
+  .alert.show { display: block; }
+  .alert-warning { background: var(--orange-lt); color: var(--orange); border-left: 4px solid var(--orange); }
+  .alert-error   { background: var(--red-lt);    color: var(--red);    border-left: 4px solid var(--red); }
+  .alert-success { background: var(--green-lt);  color: var(--green);  border-left: 4px solid var(--green); }
+
+  /* ── SUCCESS SCREEN ─────────────────────────────────────── */
+  #success-screen {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .success-icon {
+    font-size: 72px;
+    margin-bottom: 16px;
+    animation: bounceIn .6s ease;
+  }
+  .success-title {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+  .success-sub {
+    font-size: 15px;
+    color: var(--grey);
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  /* ── OVERLAY – TIME UP ──────────────────────────────────── */
+  #time-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(200,0,30,.92);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+  }
+  #time-overlay.show { display: flex; }
+  #time-overlay .ov-icon { font-size: 64px; margin-bottom: 12px; }
+  #time-overlay .ov-title { font-size: 24px; font-weight: 900; color: var(--white); margin-bottom: 10px; }
+  #time-overlay .ov-msg { font-size: 15px; color: rgba(255,255,255,.9); font-weight: 600; line-height: 1.6; margin-bottom: 20px; }
+  #btn-send-final {
+    background: var(--white);
+    color: var(--red);
+    border: none;
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 900;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+  }
+
+  /* ── HIDDEN SECTION ─────────────────────────────────────── */
+  .quiz-section { display: none; }
+  .quiz-section.active { display: block; }
+
+  /* ── ANIMATIONS ─────────────────────────────────────────── */
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+  @keyframes bounceIn {
+    0%   { transform: scale(0.3); opacity: 0; }
+    50%  { transform: scale(1.05); }
+    70%  { transform: scale(0.95); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes fadeSlideUp {
+    from { opacity:0; transform: translateY(16px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  .card { animation: fadeSlideUp .35s ease both; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════════════════════ -->
+<div class="header">
+  <div class="header-top">
+    <div class="logo-badge">UTP</div>
+    <h1>Hoja de Trabajo<br>Introducción a la POO en Java</h1>
+    <div class="timer-wrap">
+      <div class="timer-label">TIEMPO</div>
+      <div id="timer-display">20:00</div>
+    </div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div id="progress-bar"></div>
+  </div>
+  <div class="progress-text" id="progress-text">0 / 33 respuestas</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════════════════════════════ -->
+<div class="container">
+
+  <!-- ALERT BOXES -->
+  <div id="alert-error"   class="alert alert-error"></div>
+  <div id="alert-warning" class="alert alert-warning"></div>
+  <div id="alert-success" class="alert alert-success"></div>
+
+  <!-- ── SECTION 0: STUDENT DATA ────────────────────────── -->
+  <div id="student-section">
+    <div class="info-banner">
+      📋 <strong>Responde desde tu celular.</strong> Lee con calma y marca según lo aprendido en clase. Tienes <strong>20 minutos</strong>.
+    </div>
+
+    <div class="card">
+      <div class="card-header">👤 Datos del Estudiante</div>
+      <div class="card-body">
+        <div class="field-group">
+          <div>
+            <div class="field-label">Código de Estudiante <span class="req">*</span></div>
+            <input type="text" id="field-codigo" class="field-input" placeholder="Ej. U20234567" maxlength="20" autocomplete="off">
+          </div>
+          <div>
+            <div class="field-label">Nombre Completo <span class="req">*</span></div>
+            <input type="text" id="field-nombre" class="field-input" placeholder="Apellidos y Nombres" autocomplete="off">
+          </div>
+          <div>
+            <div class="field-label">Sección <span class="req">*</span></div>
+            <select id="field-seccion" class="field-input">
+              <option value="">-- Selecciona tu sección --</option>
+              <option>A</option><option>B</option><option>C</option><option>D</option>
+              <option>E</option><option>F</option><option>G</option><option>H</option>
+              <option>I</option><option>J</option><option>K</option><option>L</option>
+            </select>
+          </div>
+          <div>
+            <div class="field-label">Fecha</div>
+            <div class="fecha-display" id="fecha-display">⏳ Cargando...</div>
+          </div>
+        </div>
+        <button class="btn-start" onclick="startQuiz()">▶ Iniciar Actividad</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── QUIZ SECTIONS (hidden until start) ─────────────── -->
+  <div id="quiz-sections" class="quiz-section">
+
+    <!-- ══ PARTE 1: OPCIÓN MÚLTIPLE ══════════════════════════ -->
+    <div class="card">
+      <div class="card-header">
+        📝 Parte 1: Marcar Alternativas
+        <span class="badge">10 preguntas</span>
+      </div>
+      <div class="card-body">
+        <div class="card-instructions">
+          Selecciona la alternativa que mejor responde cada pregunta.
+        </div>
+
+        <!-- P1 -->
+        <div class="question-block">
+          <div class="q-num">Pregunta 1</div>
+          <div class="q-text">¿Qué es la Programación Orientada a Objetos (POO)?</div>
+          <div class="options-list">
+            <label class="option-label" onclick="selectOption(this,'P1','a')"><input type="radio" name="P1" value="a"><span class="option-key">A</span>Un lenguaje de programación creado por Oracle</label>
+            <label class="option-label" onclick="selectOption(this,'P1','b')"><input type="radio" name="P1" value="b"><span class="option-key">B</span>Un paradigma que organiza el software alrededor de objetos que combinan estado y comportamiento</label>
+            <label class="option-label" onclick="selectOption(this,'P1','c')"><input type="radio" name="P1" value="c"><span class="option-key">C</span>Una técnica exclusiva del lenguaje Java para hacer gráficos</label>
+            <label class="option-label" onclick="selectOption(this,'P1','d')"><input type="radio" name="P1" value="d"><span class="option-key">D</span>Un método para organizar archivos del sistema operativo</label>
+          </div>
+        </div>
+
+        <!-- P2 -->
+        <div class="question-block">
+          <div class="q-num">Pregunta 2</div>
+          <div class="q-text">¿Cuál de las siguientes afirmaciones describe correctamente una <strong>clase</strong> en Java?</div>
+          <div class="options-list">
+            <label class="option-label" onclick="selectOption(this,'P2','a')"><input type="radio" name="P2" value="a"><span class="option-key">A</span>Una clase es un objeto creado en memoria durante la ejecución del programa</label>
+            <label class="option-label" onclick="selectOption(this,'P2','b')"><input type="radio" name="P2" value="b"><span class="option-key">B</span>Una clase es una plantilla o molde que define los atributos y métodos que tendrán sus objetos</label>
+            <label class="option-label" onclick="selectOption(this,'P2','c')"><input type="radio" name="P2" value="c"><span class="option-key">C</span>Una clase es un tipo de variable que almacena números enteros</label>
+            <label class="option-label" onclick="selectOption(this,'P2','d')"><input type="radio" name="P2" value="d"><span class="option-key">D</span>Una clase solo puede contener métodos, no atributos</label>
+          </div>
+        </div>
+
+        <!-- P3 -->
+        <div class="question-block">
+          <div class="q-num">Pregunta 3</div>
+          <div class="q-text">Si tenemos la clase <code style="background:#EEE;padding:2px 6px;border-radius:4px;">Celular</code> y creamos tres objetos distintos con <code style="background:#EEE;padding:2px 6px;border-radius:4px;">new Celular()</code>, ¿qué obtenemos?</div>
+          <div class="options-list">
+            <label class="option-label" onclick="selectOption(this,'P3','a')"><input type="radio" name="P3" value="a"><span class="option-key">A</span>Tres clases independientes</label>
+            <label class="option-label" onclick="selectOption(this,'P3','b')"><input type="radio" name="P3" value="b"><span class="option-key">B</span>Un solo objeto con tres copias de la misma referencia</label>
+            <label class="option-label" onclick="selectOption(this,'P3','c')"><input type="radio" name="P3" value="c"><span class="option-key">C</span>Tres instancias (objetos) independientes creados a partir de la misma clase</label>
+            <label class="option-label" onclick="selectOption(this,'P3','d')"><input type="radio" name="P3" value="d"><span class="option-key">D</span>Un error de compilación porque no se puede instanciar más de un objeto</label>
+          </div>
+        </div>
+
+        <!-- P4 -->
+        <div class="question-block">
+          <div class="q-num">Pregunta 4</div>
+          <div class="q-text">¿Qué son los <strong>atributos</strong> de una clase?</div>
+          <div class="options-list">
+            <label class="option-label" onclick="selectOption(this,'P4','a')"><input type="radio" name="P4" value="a"><span class="option-key">A</span>Las acciones que puede realizar un objeto</label>
+            <label class="option-label" onclick="selectOption(this,'P4','b')"><input type="radio" name="P4" value="b"><span class="option-key">B</span>Las variables que representan las características o estado del objeto</label>
+            <label class="option-label" onclick="selectOption(this,'P4','c')"><input type="radio" name="P4" value="c"><span class="option-key">C</span>Los métodos que heredan las subclases</label>
+            <label class="option-label" onclick="selectOption(this,'P4','d')"><input type="radio" name="P4" value="d"><span class="option-key">D</span>Los constructores definidos dentro de una clase</label>
+          </div>
+        </div>
+
+        <!-- P5 -->
+        <div class="question-block">
+          <div class="q-num">Pregunta 5</div>
+          <div class="q-text">¿Cuál es la función principal de un <strong>constructor</strong> en Java?</div>
+          <div class="options-list">
+            <label class="option-label" onclick="selectOption(this,'P5','a')"><input type="radio" name="P5" value="a"><span class="option-key">A</span>Destruir el objeto cuando ya no se necesita</label>
+            <label class="option-label" onclick="selectOption(this,'P5','b')"><input type="radio" name="P5" value="b"><span class="option-key">B</span>Retornar el valor de un atributo privado</label>
+            <label class="option-label" onclick="selectOption(this,'P5','c')"><input type="radio" name="P5" value="c"><span class="option-key">C</span>Inicializar el estado del objeto al momento de crearlo con <code style="background:#EEE;padding:2px 5px;border-radius:3px;">new</code></label>
+            <label class="option-label" onclick="selectOption(this,'P5','d')"><input type="radio" name="P5" value="d"><span class="option-key">D</span>Ejecutar el programa principal</label>
+          </div>
+        </div>
+
+        <!-- P6 -->
+        <div class="question-block">
+          <div class="q-num">Pregunta 6</div>
+          <div class="q-text">¿Cuál de las siguientes opciones describe correctamente el <strong>encapsulamiento</strong>?</div>
+          <div class="options-list">
+            <label class="option-label" onclick="selectOption(this,'P6','a')"><input type="radio" name="P6" value="a"><span class="option-key">A</span>Permitir que todos los atributos sean públicos para acceder libremente a ellos</label>
+            <label class="option-label" onclick="selectOption(this,'P6','b')"><input type="radio" name="P6" value="b"><span class="option-key">B</span>Ocultar los atributos marcándolos como <code style="background:#EEE;padding:2px 5px;border-radius:3px;">private</code> y exponerlos solo mediante métodos getter/setter</label>
+            <label class="option-label" onclick="selectOption(this,'P6','c')"><input type="radio" name="P6" value="c"><span class="option-key">C</span>Crear múltiples clases con el mismo nombre</label>
+            <label class="option-label" onclick="selectOption(this,'P6','d')"><input type="radio" name="P6" value="d"><span class="option-key">D</span>Heredar atributos de una clase padre</label>
+          </div>
+        </div>
+
+        <!-- P7 -->
+        <div class="question-block">
+          <div class="q-num">Pregunta 7</div>
+          <div class="q-text">¿Para qué sirve un método <strong>getter</strong>?</div>
+          <div class="options-list">
+            <label class="option-label" onclick="selectOption(this,'P7','a')"><input type="radio" name="P7" value="a"><span class="option-key">A</span>Para asignar un nuevo valor a un atributo privado</label>
+            <label class="option-label" onclick="selectOption(this,'P7','b')"><input type="radio" name="P7" value="b"><span class="option-key">B</span>Para crear una nueva instancia de la clase</label>
+            <label class="option-label" onclick="selectOption(this,'P7','c')"><input type="radio" name="P7" value="c"><span class="option-key">C</span>Para retornar (obtener) el valor de un atributo privado desde fuera de la clase</label>
+            <label class="option-label" onclick="selectOption(this,'P7','d')"><input type="radio" name="P7" value="d"><span class="option-key">D</span>Para eliminar un objeto de la memoria</label>
+          </div>
+        </div>
+
+        <!-- P8 -->
+        <div class="question-block">
+          <div class="q-num">Pregunta 8</div>
+          <div class="q-text">¿Qué ocurre cuando definimos <strong>dos constructores</strong> en la misma clase con distintos parámetros?</div>
+          <div class="options-list">
+            <label class="option-label" onclick="selectOption(this,'P8','a')"><input type="radio" name="P8" value="a"><span class="option-key">A</span>El programa genera un error porque no se permite más de un constructor</label>
+            <label class="option-label" onclick="selectOption(this,'P8','b')"><input type="radio" name="P8" value="b"><span class="option-key">B</span>Se produce sobrecarga de constructores, lo cual es válido en Java</label>
+            <label class="option-label" onclick="selectOption(this,'P8','c')"><input type="radio" name="P8" value="c"><span class="option-key">C</span>Solo se ejecuta el segundo constructor y el primero es ignorado</label>
+            <label class="option-label" onclick="selectOption(this,'P8','d')"><input type="radio" name="P8" value="d"><span class="option-key">D</span>Los constructores no pueden tener parámetros en Java</label>
+          </div>
+        </div>
+
+        <!-- P9 -->
+        <div class="question-block">
+          <div class="q-num">Pregunta 9</div>
+          <div class="q-text">¿Qué representa la palabra reservada <strong><code style="background:#EEE;padding:2px 6px;border-radius:4px;">this</code></strong> dentro de un método de una clase?</div>
+          <div class="options-list">
+            <label class="option-label" onclick="selectOption(this,'P9','a')"><input type="radio" name="P9" value="a"><span class="option-key">A</span>Una referencia a la clase padre</label>
+            <label class="option-label" onclick="selectOption(this,'P9','b')"><input type="radio" name="P9" value="b"><span class="option-key">B</span>Una referencia al objeto actual (la instancia que está ejecutando el método)</label>
+            <label class="option-label" onclick="selectOption(this,'P9','c')"><input type="radio" name="P9" value="c"><span class="option-key">C</span>El nombre del archivo .java</label>
+            <label class="option-label" onclick="selectOption(this,'P9','d')"><input type="radio" name="P9" value="d"><span class="option-key">D</span>Un modificador de acceso especial</label>
+          </div>
+        </div>
+
+        <!-- P10 -->
+        <div class="question-block">
+          <div class="q-num">Pregunta 10</div>
+          <div class="q-text">¿Cuál de los siguientes modificadores de acceso permite que un atributo sea visible <strong>solo dentro de su propia clase</strong>?</div>
+          <div class="options-list">
+            <label class="option-label" onclick="selectOption(this,'P10','a')"><input type="radio" name="P10" value="a"><span class="option-key">A</span><code style="font-family:monospace;background:#EEE;padding:1px 6px;border-radius:3px;">public</code></label>
+            <label class="option-label" onclick="selectOption(this,'P10','b')"><input type="radio" name="P10" value="b"><span class="option-key">B</span><code style="font-family:monospace;background:#EEE;padding:1px 6px;border-radius:3px;">protected</code></label>
+            <label class="option-label" onclick="selectOption(this,'P10','c')"><input type="radio" name="P10" value="c"><span class="option-key">C</span><code style="font-family:monospace;background:#EEE;padding:1px 6px;border-radius:3px;">private</code></label>
+            <label class="option-label" onclick="selectOption(this,'P10','d')"><input type="radio" name="P10" value="d"><span class="option-key">D</span><code style="font-family:monospace;background:#EEE;padding:1px 6px;border-radius:3px;">static</code></label>
+          </div>
+        </div>
+
+      </div><!-- card-body -->
+    </div><!-- card -->
+
+    <!-- ══ PARTE 2: VERDADERO / FALSO ════════════════════════ -->
+    <div class="card">
+      <div class="card-header">
+        ✅ Parte 2: Verdadero o Falso
+        <span class="badge">10 preguntas</span>
+      </div>
+      <div class="card-body">
+        <div class="card-instructions">
+          Lee cada afirmación y elige <strong>Verdadero</strong> o <strong>Falso</strong>.
+        </div>
+
+        <div id="tf-questions"></div>
+
+      </div>
+    </div>
+
+    <!-- ══ PARTE 3: RELACIONAR CONCEPTOS ═════════════════════ -->
+    <div class="card">
+      <div class="card-header">
+        🔗 Parte 3: Relacionar Conceptos
+        <span class="badge">8 ejercicios</span>
+      </div>
+      <div class="card-body">
+        <div class="card-instructions">
+          Para cada concepto, elige la definición correcta del menú desplegable.
+        </div>
+
+        <div id="relate-questions"></div>
+
+      </div>
+    </div>
+
+    <!-- ══ PARTE 4: CASOS CORTOS ══════════════════════════════ -->
+    <div class="card">
+      <div class="card-header">
+        🧩 Parte 4: Casos del Día a Día
+        <span class="badge">5 casos</span>
+      </div>
+      <div class="card-body">
+        <div class="card-instructions">
+          Lee cada caso y elige la respuesta más apropiada desde el enfoque POO.
+        </div>
+
+        <!-- C1 -->
+        <div class="question-block">
+          <div class="q-num">Caso 1 — 🏦 Cuenta Bancaria</div>
+          <div class="q-text">Tu banco tiene millones de cuentas. Cada cuenta tiene: número, titular, saldo y tipo. Además puede realizar depósitos y retiros. En POO, ¿qué elemento representa el <em>modelo</em> de una cuenta bancaria?</div>
+          <div class="options-list">
+            <label class="option-label" onclick="selectOption(this,'C1','a')"><input type="radio" name="C1" value="a"><span class="option-key">A</span>Un objeto <code style="background:#EEE;padding:1px 5px;border-radius:3px;">CuentaBancaria</code> con saldo = 500</label>
+            <label class="option-label" onclick="selectOption(this,'C1','b')"><input type="radio" name="C1" value="b"><span class="option-key">B</span>La clase <code style="background:#EEE;padding:1px 5px;border-radius:3px;">CuentaBancaria</code> con sus atributos y métodos definidos</label>
+            <label class="option-label" onclick="selectOption(this,'C1','c')"><input type="radio" name="C1" value="c"><span class="option-key">C</span>El método <code style="background:#EEE;padding:1px 5px;border-radius:3px;">depositar()</code> únicamente</label>
+            <label class="option-label" onclick="selectOption(this,'C1','d')"><input type="radio" name="C1" value="d"><span class="option-key">D</span>El número de cuenta almacenado como variable global</label>
+          </div>
+        </div>
+
+        <!-- C2 -->
+        <div class="question-block">
+          <div class="q-num">Caso 2 — 📱 Celular</div>
+          <div class="q-text">En la clase <code style="background:#EEE;padding:2px 6px;border-radius:4px;">Celular</code>, el atributo <code style="background:#EEE;padding:2px 6px;border-radius:4px;">bateria</code> está declarado como <code style="background:#EEE;padding:2px 6px;border-radius:4px;">private int bateria</code>. Desde otra clase necesitas consultar cuánta batería tiene. ¿Qué método utilizarías?</div>
+          <div class="options-list">
+            <label class="option-label" onclick="selectOption(this,'C2','a')"><input type="radio" name="C2" value="a"><span class="option-key">A</span>Acceder directamente: <code style="font-family:monospace;background:#EEE;padding:1px 5px;border-radius:3px;">celular.bateria</code></label>
+            <label class="option-label" onclick="selectOption(this,'C2','b')"><input type="radio" name="C2" value="b"><span class="option-key">B</span>Llamar al setter: <code style="font-family:monospace;background:#EEE;padding:1px 5px;border-radius:3px;">celular.setBateria()</code></label>
+            <label class="option-label" onclick="selectOption(this,'C2','c')"><input type="radio" name="C2" value="c"><span class="option-key">C</span>Llamar al getter: <code style="font-family:monospace;background:#EEE;padding:1px 5px;border-radius:3px;">celular.getBateria()</code></label>
+            <label class="option-label" onclick="selectOption(this,'C2','d')"><input type="radio" name="C2" value="d"><span class="option-key">D</span>Cambiar el atributo a <code style="font-family:monospace;background:#EEE;padding:1px 5px;border-radius:3px;">public</code> para accederlo</label>
+          </div>
+        </div>
+
+        <!-- C3 -->
+        <div class="question-block">
+          <div class="q-num">Caso 3 — 🎬 Netflix</div>
+          <div class="q-text">Netflix crea objetos para cada película: <em>Titulo</em>, <em>Genero</em>, <em>Duracion</em>, <em>Calificacion</em>. Cuando se agrega "El Rey León" al catálogo se ejecuta:<br><code style="font-family:monospace;background:#1E2030;color:#A8D8F0;padding:6px 10px;border-radius:6px;display:block;margin-top:8px;">Pelicula p = new Pelicula("El Rey León", "Animación", 88, 4.8);</code><br>¿Qué parte del código <em>inicializa</em> los datos de este objeto?</div>
+          <div class="options-list">
+            <label class="option-label" onclick="selectOption(this,'C3','a')"><input type="radio" name="C3" value="a"><span class="option-key">A</span>El atributo <code style="font-family:monospace;background:#EEE;padding:1px 5px;border-radius:3px;">titulo</code></label>
+            <label class="option-label" onclick="selectOption(this,'C3','b')"><input type="radio" name="C3" value="b"><span class="option-key">B</span>La palabra reservada <code style="font-family:monospace;background:#EEE;padding:1px 5px;border-radius:3px;">new</code> junto con el constructor de <code style="font-family:monospace;background:#EEE;padding:1px 5px;border-radius:3px;">Pelicula</code></label>
+            <label class="option-label" onclick="selectOption(this,'C3','c')"><input type="radio" name="C3" value="c"><span class="option-key">C</span>El método <code style="font-family:monospace;background:#EEE;padding:1px 5px;border-radius:3px;">getCalificacion()</code></label>
+            <label class="option-label" onclick="selectOption(this,'C3','d')"><input type="radio" name="C3" value="d"><span class="option-key">D</span>La variable <code style="font-family:monospace;background:#EEE;padding:1px 5px;border-radius:3px;">p</code> de tipo <code style="font-family:monospace;background:#EEE;padding:1px 5px;border-radius:3px;">Pelicula</code></label>
+          </div>
+        </div>
+
+        <!-- C4 -->
+        <div class="question-block">
+          <div class="q-num">Caso 4 — 💬 WhatsApp</div>
+          <div class="q-text">En la app de WhatsApp, un <code style="background:#EEE;padding:2px 6px;border-radius:4px;">Mensaje</code> puede crearse de dos formas: solo con texto, o con texto y un archivo adjunto. ¿Qué concepto de POO se aplica aquí?</div>
+          <div class="options-list">
+            <label class="option-label" onclick="selectOption(this,'C4','a')"><input type="radio" name="C4" value="a"><span class="option-key">A</span>Encapsulamiento</label>
+            <label class="option-label" onclick="selectOption(this,'C4','b')"><input type="radio" name="C4" value="b"><span class="option-key">B</span>Herencia</label>
+            <label class="option-label" onclick="selectOption(this,'C4','c')"><input type="radio" name="C4" value="c"><span class="option-key">C</span>Sobrecarga de constructores</label>
+            <label class="option-label" onclick="selectOption(this,'C4','d')"><input type="radio" name="C4" value="d"><span class="option-key">D</span>Modificadores de acceso</label>
+          </div>
+        </div>
+
+        <!-- C5 -->
+        <div class="question-block">
+          <div class="q-num">Caso 5 — 🎮 Videojuego</div>
+          <div class="q-text">En un RPG, cada personaje tiene: <em>nombre</em>, <em>nivel</em>, <em>hp</em> y <em>ataque</em>. El hp no puede ser negativo. Para garantizarlo, el setter incluye una validación:<br><code style="font-family:monospace;background:#1E2030;color:#A8D8F0;padding:6px 10px;border-radius:6px;display:block;margin-top:8px;font-size:12px;">public void setHp(int hp) {
+  if (hp >= 0) this.hp = hp;
+}</code><br>¿Qué principio de POO se está aplicando al proteger el atributo <code style="background:#EEE;padding:2px 6px;border-radius:4px;">hp</code>?</div>
+          <div class="options-list">
+            <label class="option-label" onclick="selectOption(this,'C5','a')"><input type="radio" name="C5" value="a"><span class="option-key">A</span>Polimorfismo</label>
+            <label class="option-label" onclick="selectOption(this,'C5','b')"><input type="radio" name="C5" value="b"><span class="option-key">B</span>Abstracción</label>
+            <label class="option-label" onclick="selectOption(this,'C5','c')"><input type="radio" name="C5" value="c"><span class="option-key">C</span>Encapsulamiento (proteger el estado interno del objeto)</label>
+            <label class="option-label" onclick="selectOption(this,'C5','d')"><input type="radio" name="C5" value="d"><span class="option-key">D</span>Herencia múltiple</label>
+          </div>
+        </div>
+
+      </div><!-- card-body -->
+    </div><!-- card -->
+
+    <!-- ══ SUBMIT ══════════════════════════════════════════════ -->
+    <div class="submit-section">
+      <p class="submit-note">
+        ✏️ Cuando termines de responder todas las preguntas, presiona el botón para registrar tus respuestas.<br><br>
+        <strong>Solo se puede enviar una vez.</strong>
+      </p>
+      <button class="btn-submit" id="btn-submit" onclick="submitAnswers()">
+        ✅ Enviar Respuestas
+      </button>
+    </div>
+
+    <!-- Success screen -->
+    <div id="success-screen">
+      <div class="success-icon">🎉</div>
+      <div class="success-title">Respuestas registradas correctamente</div>
+      <div class="success-sub">Tus respuestas han sido guardadas. El docente revisará los resultados posteriormente.<br><br>Puedes cerrar esta página.</div>
+    </div>
+
+  </div><!-- quiz-sections -->
+
+</div><!-- container -->
+
+<!-- TIME UP OVERLAY -->
+<div id="time-overlay">
+  <div>
+    <div class="ov-icon">⏰</div>
+    <div class="ov-title">¡El tiempo ha finalizado!</div>
+    <div class="ov-msg">El tiempo ha finalizado. Envía tus respuestas registradas.</div>
+    <button id="btn-send-final" onclick="submitAnswers(true)">Enviar mis respuestas ahora</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════════ -->
+<script>
+// ── CONFIGURATION ────────────────────────────────────────────
+// REEMPLAZA con la URL de tu Web App de Google Apps Script
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmqioMqDxbEqVhQeIq2k5L7cxu7byKsoqg4bIUFtePi36p-gptblYyeeUwr8SnCXDmZA/exec';
+
+const TOTAL_TIME   = 20 * 60; // 20 minutes in seconds
+const TOTAL_Q      = 33;      // 10 + 10 + 8 + 5
+
+// ── STATE ────────────────────────────────────────────────────
+let timerInterval   = null;
+let secondsLeft     = TOTAL_TIME;
+let startTime       = null;
+let submitted       = false;
+let quizStarted     = false;
+
+// Answers object
+const answers = {
+  P1:'', P2:'', P3:'', P4:'', P5:'', P6:'', P7:'', P8:'', P9:'', P10:'',
+  VF1:'', VF2:'', VF3:'', VF4:'', VF5:'', VF6:'', VF7:'', VF8:'', VF9:'', VF10:'',
+  R1:'', R2:'', R3:'', R4:'', R5:'', R6:'', R7:'', R8:'',
+  C1:'', C2:'', C3:'', C4:'', C5:''
+};
+
+// ── V/F QUESTIONS DATA ────────────────────────────────────────
+const tfData = [
+  { id:'VF1', text: 'Una clase puede tener varios constructores siempre que tengan diferentes listas de parámetros.' },
+  { id:'VF2', text: 'Un objeto es una instancia de una clase creada en tiempo de ejecución con la palabra reservada <code style="background:#EEE;padding:1px 5px;border-radius:3px;">new</code>.' },
+  { id:'VF3', text: 'Los atributos declarados como <code style="background:#EEE;padding:1px 5px;border-radius:3px;">private</code> pueden ser accedidos directamente desde cualquier otra clase del programa.' },
+  { id:'VF4', text: 'El encapsulamiento consiste en ocultar los atributos y exponer su acceso controlado mediante métodos getter y setter.' },
+  { id:'VF5', text: 'Un método getter siempre tiene tipo de retorno <code style="background:#EEE;padding:1px 5px;border-radius:3px;">void</code> porque solo lee datos sin modificarlos.' },
+  { id:'VF6', text: '<code style="background:#EEE;padding:1px 5px;border-radius:3px;">this.nombre = nombre;</code> dentro de un setter sirve para distinguir el atributo de instancia del parámetro con el mismo nombre.' },
+  { id:'VF7', text: 'En Java, un constructor tiene el mismo nombre que la clase y no especifica ningún tipo de retorno.' },
+  { id:'VF8', text: 'El modificador <code style="background:#EEE;padding:1px 5px;border-radius:3px;">public</code> permite que el atributo o método sea accedido desde cualquier clase del proyecto.' },
+  { id:'VF9', text: 'La sobrecarga de constructores solo es posible si los constructores tienen exactamente el mismo número de parámetros.' },
+  { id:'VF10', text: 'Un método setter recibe un valor por parámetro y lo asigna a un atributo privado de la clase.' },
+];
+
+// ── RELATE DATA ───────────────────────────────────────────────
+const relateData = [
+  { id:'R1', concept:'Clase', defs:[
+    { v:'def_clase',    t:'Plantilla o molde que define los atributos y métodos de sus objetos' },
+    { v:'def_objeto',   t:'Instancia de una clase creada en tiempo de ejecución' },
+    { v:'def_atrib',    t:'Variable que representa una característica del objeto' },
+    { v:'def_metodo',   t:'Función definida dentro de una clase que describe el comportamiento' },
+  ]},
+  { id:'R2', concept:'Objeto', defs:[
+    { v:'def_objeto',   t:'Instancia de una clase creada en memoria con new' },
+    { v:'def_getter',   t:'Método que retorna el valor de un atributo privado' },
+    { v:'def_setter',   t:'Método que asigna un valor a un atributo privado' },
+    { v:'def_encap',    t:'Principio que oculta el estado interno del objeto' },
+  ]},
+  { id:'R3', concept:'Atributo', defs:[
+    { v:'def_constr',   t:'Método especial que inicializa el objeto al crearlo' },
+    { v:'def_atrib',    t:'Variable que guarda el estado o característica de un objeto' },
+    { v:'def_clase',    t:'Plantilla que define la estructura de los objetos' },
+    { v:'def_this',     t:'Referencia al objeto actual dentro de la clase' },
+  ]},
+  { id:'R4', concept:'Método', defs:[
+    { v:'def_metodo',   t:'Función dentro de una clase que define el comportamiento del objeto' },
+    { v:'def_objeto',   t:'Entidad con estado y comportamiento creada con new' },
+    { v:'def_encap',    t:'Técnica para proteger los datos internos de un objeto' },
+    { v:'def_constr',   t:'Bloque de código que se ejecuta al instanciar un objeto' },
+  ]},
+  { id:'R5', concept:'Getter', defs:[
+    { v:'def_getter',   t:'Método público que retorna el valor de un atributo privado' },
+    { v:'def_setter',   t:'Método que recibe un parámetro y lo asigna a un atributo' },
+    { v:'def_this',     t:'Palabra que referencia al objeto actual' },
+    { v:'def_atrib',    t:'Característica o propiedad de una clase' },
+  ]},
+  { id:'R6', concept:'Setter', defs:[
+    { v:'def_clase',    t:'Molde que define cómo serán los objetos' },
+    { v:'def_setter',   t:'Método que recibe un valor y lo asigna a un atributo privado' },
+    { v:'def_getter',   t:'Método que devuelve el valor de un atributo' },
+    { v:'def_metodo',   t:'Función que define el comportamiento del objeto' },
+  ]},
+  { id:'R7', concept:'Constructor', defs:[
+    { v:'def_encap',    t:'Principio de ocultar atributos y exponerlos con métodos' },
+    { v:'def_constr',   t:'Método especial con el mismo nombre que la clase que inicializa el objeto' },
+    { v:'def_objeto',   t:'Instancia creada a partir de una clase' },
+    { v:'def_this',     t:'Referencia al objeto actual usado para evitar ambigüedades' },
+  ]},
+  { id:'R8', concept:'Encapsulamiento', defs:[
+    { v:'def_this',     t:'Palabra reservada para referenciar el objeto actual' },
+    { v:'def_atrib',    t:'Variable que describe el estado de un objeto' },
+    { v:'def_encap',    t:'Principio POO que protege el estado interno del objeto usando private + getter/setter' },
+    { v:'def_getter',   t:'Método para obtener el valor de un atributo privado' },
+  ]},
+];
+
+// ── ON LOAD ───────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  setFechaDisplay();
+  buildTFQuestions();
+  buildRelateQuestions();
+});
+
+function setFechaDisplay() {
+  const now = new Date();
+  const opts = { weekday:'long', year:'numeric', month:'long', day:'numeric' };
+  document.getElementById('fecha-display').textContent =
+    '📅 ' + now.toLocaleDateString('es-PE', opts);
+}
+
+// ── BUILD V/F QUESTIONS ────────────────────────────────────────
+function buildTFQuestions() {
+  const container = document.getElementById('tf-questions');
+  tfData.forEach((q, i) => {
+    container.innerHTML += `
+      <div class="question-block">
+        <div class="q-num">Pregunta ${i + 1}</div>
+        <div class="q-text">${q.text}</div>
+        <div class="tf-options">
+          <label class="tf-label tf-true" id="lbl-${q.id}-V" onclick="selectTF('${q.id}','Verdadero')">
+            <input type="radio" name="${q.id}" value="Verdadero">
+            ✅ Verdadero
+          </label>
+          <label class="tf-label tf-false" id="lbl-${q.id}-F" onclick="selectTF('${q.id}','Falso')">
+            <input type="radio" name="${q.id}" value="Falso">
+            ❌ Falso
+          </label>
+        </div>
+      </div>`;
+  });
+}
+
+// ── BUILD RELATE QUESTIONS ────────────────────────────────────
+function buildRelateQuestions() {
+  const container = document.getElementById('relate-questions');
+  relateData.forEach((r, i) => {
+    const opts = r.defs.map(d =>
+      `<option value="${d.v}">${d.t}</option>`
+    ).join('');
+    container.innerHTML += `
+      <div class="question-block">
+        <div class="q-num">Ejercicio ${i + 1}</div>
+        <div class="concept-chip">${r.concept}</div>
+        <select class="relate-select" id="sel-${r.id}" onchange="selectRelate('${r.id}', this)">
+          <option value="">-- Selecciona la definición correcta --</option>
+          ${opts}
+        </select>
+      </div>`;
+  });
+}
+
+// ── START QUIZ ────────────────────────────────────────────────
+function startQuiz() {
+  const codigo  = document.getElementById('field-codigo').value.trim();
+  const nombre  = document.getElementById('field-nombre').value.trim();
+  const seccion = document.getElementById('field-seccion').value;
+
+  // Validate
+  let err = '';
+  if (!codigo)  err = '⚠️ Ingresa tu código de estudiante.';
+  if (!nombre)  err = '⚠️ Ingresa tu nombre completo.';
+  if (!seccion) err = '⚠️ Selecciona tu sección.';
+  if (err) {
+    showAlert('error', err);
+    return;
+  }
+
+  hideAlerts();
+  quizStarted = true;
+  startTime = new Date();
+
+  document.getElementById('student-section').style.display = 'none';
+  document.getElementById('quiz-sections').classList.add('active');
+
+  startTimer();
+  updateProgress();
+}
+
+// ── TIMER ─────────────────────────────────────────────────────
+function startTimer() {
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    updateTimerDisplay();
+    if (secondsLeft <= 0) {
+      clearInterval(timerInterval);
+      timeUp();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(secondsLeft / 60);
+  const s = secondsLeft % 60;
+  const display = document.getElementById('timer-display');
+  display.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+
+  display.className = '';
+  if (secondsLeft <= 60)       display.classList.add('danger');
+  else if (secondsLeft <= 300) display.classList.add('warning');
+}
+
+function timeUp() {
+  document.getElementById('time-overlay').classList.add('show');
+}
+
+// ── OPTION SELECTION ─────────────────────────────────────────
+function selectOption(labelEl, name, value) {
+  // deselect all in group
+  document.querySelectorAll(`.option-label input[name="${name}"]`).forEach(inp => {
+    inp.closest('.option-label').classList.remove('selected');
+  });
+  labelEl.classList.add('selected');
+  answers[name] = value;
+  updateProgress();
+}
+
+function selectTF(name, value) {
+  const V = document.getElementById(`lbl-${name}-V`);
+  const F = document.getElementById(`lbl-${name}-F`);
+  V.classList.remove('selected');
+  F.classList.remove('selected');
+  if (value === 'Verdadero') V.classList.add('selected');
+  else                       F.classList.add('selected');
+  answers[name] = value;
+  updateProgress();
+}
+
+function selectRelate(name, selectEl) {
+  answers[name] = selectEl.value;
+  selectEl.className = 'relate-select' + (selectEl.value ? ' answered' : '');
+  updateProgress();
+}
+
+// ── PROGRESS ─────────────────────────────────────────────────
+function updateProgress() {
+  const answered = Object.values(answers).filter(v => v !== '').length;
+  const pct = (answered / TOTAL_Q) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${answered} / ${TOTAL_Q} respuestas`;
+}
+
+// ── SUBMIT ────────────────────────────────────────────────────
+function submitAnswers(fromOverlay = false) {
+  if (submitted) { showAlert('warning','⚠️ Tus respuestas ya fueron enviadas.'); return; }
+
+  const codigo  = document.getElementById('field-codigo').value.trim();
+  const nombre  = document.getElementById('field-nombre').value.trim();
+  const seccion = document.getElementById('field-seccion').value;
+
+  if (!codigo || !nombre || !seccion) {
+    showAlert('error','⚠️ Faltan datos del estudiante. Por favor completa los campos requeridos.'); return;
+  }
+
+  submitted = true;
+  const btn = document.getElementById('btn-submit');
+  btn.disabled = true;
+  btn.textContent = '⏳ Enviando...';
+
+  if (fromOverlay) {
+    document.getElementById('time-overlay').classList.remove('show');
+  }
+
+  const elapsed = startTime
+    ? Math.round((new Date() - startTime) / 1000)
+    : (TOTAL_TIME - secondsLeft);
+
+  const mm = Math.floor(elapsed / 60);
+  const ss = elapsed % 60;
+  const tiempoUsado = `${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}`;
+
+  const payload = {
+    Codigo:       codigo,
+    NombreCompleto: nombre,
+    Seccion:      seccion,
+    ...answers,
+    TiempoUsado:  tiempoUsado,
+    Estado:       fromOverlay ? 'TiempoAgotado' : 'Enviado'
+  };
+
+  fetch(APPS_SCRIPT_URL, {
+    method:  'POST',
+    mode:    'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body:    JSON.stringify(payload)
+  })
+  .then(() => {
+    showSuccess();
+  })
+  .catch(err => {
+    console.error(err);
+    submitted = false;
+    btn.disabled = false;
+    btn.textContent = '✅ Enviar Respuestas';
+    showAlert('error','❌ Error de conexión. Verifica tu internet e intenta de nuevo.');
+  });
+}
+
+function showSuccess() {
+  clearInterval(timerInterval);
+  document.querySelector('.submit-section').style.display = 'none';
+  const s = document.getElementById('success-screen');
+  s.style.display = 'block';
+  window.scrollTo({ top: s.offsetTop - 80, behavior: 'smooth' });
+}
+
+// ── ALERTS ────────────────────────────────────────────────────
+function showAlert(type, msg) {
+  hideAlerts();
+  const el = document.getElementById(`alert-${type}`);
+  el.textContent = msg;
+  el.classList.add('show');
+  el.scrollIntoView({ behavior:'smooth', block:'center' });
+  setTimeout(() => el.classList.remove('show'), 6000);
+}
+function hideAlerts() {
+  ['error','warning','success'].forEach(t =>
+    document.getElementById(`alert-${t}`).classList.remove('show')
+  );
+}
+</script>
+</body>
+</html>
